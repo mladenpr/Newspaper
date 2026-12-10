@@ -9,6 +9,32 @@ adheres to [Semantic Versioning](https://semver.org) as described in
 
 Nothing yet.
 
+## [1.4.0] — 2026-12-10
+
+### Added
+
+- Graph view styling. Each kind of node now has its own ink: notes in
+  blue-black, the open note and hover highlight in the clay accent, tags in
+  sage, attachments in ochre, and unresolved links in a faint sand. Link
+  lines are lighter hairlines, so clusters read before connections. The
+  graph controls panel is a hairline-framed sidebar box with letterspaced
+  section heads.
+- A **Graph view** section in Style Settings:
+  - **Graph palette** — Editorial (default) / Ink (the quiet monochrome) /
+    Claret (red-pencil notes) / Sections (teal notes, plum tags, orange
+    attachments) / Custom, with light-and-dark colour pickers for notes, the
+    open note, tags, attachments, unresolved links, lines and labels.
+  - **Link lines** — Hairline (default) / Faint / Ink / Clay.
+  - **Graph backdrop** — Plain paper (default) / Dot grid / Graph paper,
+    for the global and the local graph.
+- `--newsprint-graph-*` variables for one-line CSS snippets.
+
+### Changed
+
+- The graph view no longer uses Obsidian's default greys: notes are
+  blue-black instead of muted ink. Choose the **Ink** palette for a look
+  close to the previous one.
+
 ## [1.3.0] — 2026-09-21
 
 ### Added

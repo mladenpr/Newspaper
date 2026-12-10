@@ -51,6 +51,23 @@ an industrial dashboard.
 
 ![Dark mode](docs/assets/darkmode.png)
 
+## A graph with a point of view
+
+- Each kind of node has its own ink: notes in blue-black, the open note in
+  the clay accent, tags in sage, attachments in ochre, and links to notes
+  that do not exist yet in a faint sand.
+- Links are light hairlines, so the clusters read before the wiring.
+- Four palettes plus Custom, three line strengths, and an optional dot-grid
+  or graph-paper backdrop — see Settings below.
+- A theme can colour nodes only by kind. To colour notes by folder, tag or
+  topic, add **Groups** in the graph's own settings; the theme's section
+  colours make good group colours (light / dark): teal `#20756c` /
+  `#82b3aa`, blue `#3e688c` / `#8faec7`, plum `#6f5589` / `#ac97c4`, rose
+  `#9c4f68` / `#c495a7`, orange `#b4642b` / `#ce9a66`, sage `#5d7a48` /
+  `#9cb287`.
+
+![Graph palettes in light and dark mode: Editorial, Ink, Claret, Sections](docs/assets/graph.png)
+
 *The images above are previews rendered from the theme's palette and type
 styles; exact appearance in Obsidian depends on your platform's fonts and
 settings.*
@@ -128,6 +145,10 @@ community plugin and a **Newspaper** section appears under
   rows); highlight colour (marker yellow / rose / sage / sky); alternate
   checkboxes (`[-]` cancelled, `[>]` forwarded,
   `[<]` scheduled, `[?]` question, `[!]` important, `[i]` info, `[*]` star).
+- **Graph view** — palette (Editorial / Ink / Claret / Sections / Custom,
+  with light-and-dark pickers for notes, open note, tags, attachments,
+  unresolved links, lines and labels); link line strength (hairline / faint
+  / ink / clay); backdrop (plain paper / dot grid / graph paper).
 
 ### Without Style Settings
 
@@ -140,8 +161,17 @@ community plugin and a **Newspaper** section appears under
   body { --newsprint-line-width: 55em; --newsprint-line-height: 1.6; }
   ```
 
+- **Graph colours**: the same way, override any `--newsprint-graph-*`
+  variable (`-node`, `-focus`, `-tag`, `-attachment`, `-unresolved`,
+  `-line`, `-text`, `-highlight`):
+
+  ```css
+  .theme-light { --newsprint-graph-node: #2f4a3a; }
+  .theme-dark  { --newsprint-graph-node: #a9c2b0; }
+  ```
+
 - The remaining options are switched by a class on `body`, which only the
-  plugin can add; their rules live under "15 · SETTINGS" in `theme.css` if
+  plugin can add; their rules live under "16 · SETTINGS" in `theme.css` if
   you want to copy one into a snippet permanently.
 
 ## Versioning and releases

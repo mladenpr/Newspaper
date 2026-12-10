@@ -517,7 +517,101 @@ body {
 }
 
 /* ------------------------------------------------------------
-   15 · SETTINGS
+   15 · GRAPH VIEW
+
+   The graph is drawn on a canvas, so a theme can reach it only
+   through Obsidian's graph colour variables, the backdrop behind
+   the canvas, and the controls panel. Newspaper gives each kind
+   of node its own ink — notes in blue-black, the open note in
+   the clay accent, tags in sage, attachments in ochre — and sets
+   the links as light hairlines so the clusters read first.
+
+   Every colour goes through a --newsprint-graph-* variable;
+   the presets in Settings only reassign those.
+   ------------------------------------------------------------ */
+.theme-light {
+  --newsprint-graph-blue-black: #35506b;
+  --newsprint-graph-claret: #8c1d2f;
+  --newsprint-graph-claret-faint: #dcc0bb;
+  --newsprint-graph-line-faint: var(--color-base-25);
+  --newsprint-graph-line-hairline: var(--color-base-30);
+  --newsprint-graph-line-ink: var(--color-base-40);
+  --newsprint-graph-line-clay: #debdad;
+  --newsprint-graph-unresolved-default: var(--color-base-35);
+  --newsprint-graph-grid: var(--color-base-25);
+}
+
+.theme-dark {
+  --newsprint-graph-blue-black: #a3b8ca;
+  --newsprint-graph-claret: #d98f9a;
+  --newsprint-graph-claret-faint: #5a3c40;
+  --newsprint-graph-line-faint: var(--color-base-30);
+  --newsprint-graph-line-hairline: var(--color-base-35);
+  --newsprint-graph-line-ink: var(--color-base-50);
+  --newsprint-graph-line-clay: #5c4439;
+  --newsprint-graph-unresolved-default: var(--color-base-40);
+  --newsprint-graph-grid: var(--color-base-20);
+}
+
+/* Editorial palette — the default. */
+.theme-light,
+.theme-dark {
+  --newsprint-graph-node: var(--newsprint-graph-blue-black);
+  --newsprint-graph-focus: var(--text-accent);
+  --newsprint-graph-tag: var(--color-green);
+  --newsprint-graph-attachment: var(--color-yellow);
+  --newsprint-graph-unresolved: var(--newsprint-graph-unresolved-default);
+  --newsprint-graph-line: var(--newsprint-graph-line-hairline);
+  --newsprint-graph-text: var(--text-normal);
+  --newsprint-graph-highlight: var(--text-accent);
+}
+
+/* Hand the palette to Obsidian. Class selectors so these win over
+   the app's own defaults whatever selector it declares them on. */
+.theme-light,
+.theme-dark {
+  --graph-node: var(--newsprint-graph-node);
+  --graph-node-focused: var(--newsprint-graph-focus);
+  --graph-node-tag: var(--newsprint-graph-tag);
+  --graph-node-attachment: var(--newsprint-graph-attachment);
+  --graph-node-unresolved: var(--newsprint-graph-unresolved);
+  --graph-line: var(--newsprint-graph-line);
+  --graph-text: var(--newsprint-graph-text);
+}
+
+/* Hover highlight, the local graph's focus ring, and arrows. */
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--newsprint-graph-highlight);
+}
+
+.graph-view.color-circle {
+  color: var(--newsprint-graph-focus);
+}
+
+.graph-view.color-arrow {
+  color: var(--newsprint-graph-line-ink);
+}
+
+/* The controls panel as a sidebar box: paper, a hairline frame,
+   letterspaced section heads. */
+.graph-controls {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  font-family: var(--font-interface);
+}
+
+.graph-controls .graph-control-section > .tree-item-self .tree-item-inner {
+  font-size: 0.78em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ------------------------------------------------------------
+   16 · SETTINGS
 
    Everything below is optional. Without the Style Settings
    plugin the theme runs on the defaults you see above; with it,
@@ -786,6 +880,128 @@ settings:
     description: "Extra task states drawn as glyphs: [-] cancelled, [>] forwarded, [<] scheduled, [?] question, [!] important, [i] info, [*] star."
     type: class-toggle
     default: false
+  -
+    id: newsprint-graph
+    title: Graph view
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: newsprint-graph-palette
+    title: Graph palette
+    description: "Colours by node kind. Editorial: blue-black notes, clay open note, sage tags, ochre attachments. Ink: the quiet monochrome. Claret: red-pencil notes. Sections: teal notes, plum tags, orange attachments. Custom uses the pickers below. To colour notes by folder or topic, add colour groups in the graph's own settings."
+    type: class-select
+    allowEmpty: false
+    default: newsprint-graph-editorial
+    options:
+      -
+        label: Editorial (default)
+        value: newsprint-graph-editorial
+      -
+        label: Ink
+        value: newsprint-graph-ink
+      -
+        label: Claret
+        value: newsprint-graph-claret
+      -
+        label: Sections
+        value: newsprint-graph-sections
+      -
+        label: Custom
+        value: newsprint-graph-custom
+  -
+    id: newsprint-graph-lines
+    title: Link lines
+    description: "Strength of the lines between nodes. Line thickness itself is set in the graph's Display settings. Ignored under the Custom palette, which has its own line colour."
+    type: class-select
+    allowEmpty: false
+    default: newsprint-graph-lines-hairline
+    options:
+      -
+        label: Hairline (default)
+        value: newsprint-graph-lines-hairline
+      -
+        label: Faint
+        value: newsprint-graph-lines-faint
+      -
+        label: Ink
+        value: newsprint-graph-lines-ink
+      -
+        label: Clay
+        value: newsprint-graph-lines-clay
+  -
+    id: newsprint-graph-backdrop
+    title: Graph backdrop
+    description: "Paper texture behind the graph and the local graph. It stays fixed while you pan and zoom."
+    type: class-select
+    allowEmpty: false
+    default: newsprint-graph-bg-plain
+    options:
+      -
+        label: Plain paper (default)
+        value: newsprint-graph-bg-plain
+      -
+        label: Dot grid
+        value: newsprint-graph-bg-dots
+      -
+        label: Graph paper
+        value: newsprint-graph-bg-grid
+  -
+    id: newsprint-graph-custom-node
+    title: Notes
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#35506b'
+    default-dark: '#a3b8ca'
+  -
+    id: newsprint-graph-custom-focus
+    title: Open note and hover highlight
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#a95637'
+    default-dark: '#cc8c71'
+  -
+    id: newsprint-graph-custom-tag
+    title: Tags
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#5d7a48'
+    default-dark: '#9cb287'
+  -
+    id: newsprint-graph-custom-attachment
+    title: Attachments
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#a8862d'
+    default-dark: '#cbb273'
+  -
+    id: newsprint-graph-custom-unresolved
+    title: Unresolved links
+    description: "Notes that are linked to but do not exist yet. Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#c4b8a2'
+    default-dark: '#5c554c'
+  -
+    id: newsprint-graph-custom-line
+    title: Link lines
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#d8cdba'
+    default-dark: '#4a443c'
+  -
+    id: newsprint-graph-custom-text
+    title: Labels
+    description: "Used only when Graph palette is set to Custom."
+    type: variable-themed-color
+    format: hex
+    default-light: '#1e1b16'
+    default-dark: '#eae4d8'
 
 */
 
@@ -1159,4 +1375,77 @@ settings:
   content: "\2605";
   color: var(--color-yellow);
   font-size: 0.65em;
+}
+
+/* --- Graph: palettes ---------------------------------------- */
+/* Editorial is the default set in section 15; the class exists so
+   Style Settings has a value to store. */
+
+/* Ink — monochrome warm ink; only the open note takes the accent. */
+.newsprint-graph-ink {
+  --newsprint-graph-node: var(--text-muted);
+  --newsprint-graph-focus: var(--text-accent);
+  --newsprint-graph-tag: var(--color-base-50);
+  --newsprint-graph-attachment: var(--color-base-50);
+  --newsprint-graph-highlight: var(--text-normal);
+}
+
+/* Claret — red-pencil notes; the open note in black ink. */
+.newsprint-graph-claret {
+  --newsprint-graph-node: var(--newsprint-graph-claret);
+  --newsprint-graph-focus: var(--text-normal);
+  --newsprint-graph-tag: var(--color-base-60);
+  --newsprint-graph-attachment: var(--color-yellow);
+  --newsprint-graph-unresolved: var(--newsprint-graph-claret-faint);
+  --newsprint-graph-highlight: var(--text-normal);
+}
+
+/* Sections — the theme's muted section colours, one per kind. */
+.newsprint-graph-sections {
+  --newsprint-graph-node: var(--color-cyan);
+  --newsprint-graph-focus: var(--color-red);
+  --newsprint-graph-tag: var(--color-purple);
+  --newsprint-graph-attachment: var(--color-orange);
+  --newsprint-graph-highlight: var(--color-red);
+}
+
+/* --- Graph: link line strength ------------------------------ */
+.newsprint-graph-lines-faint {
+  --newsprint-graph-line: var(--newsprint-graph-line-faint);
+}
+
+.newsprint-graph-lines-ink {
+  --newsprint-graph-line: var(--newsprint-graph-line-ink);
+}
+
+.newsprint-graph-lines-clay {
+  --newsprint-graph-line: var(--newsprint-graph-line-clay);
+}
+
+/* Custom — after the line rules, so its own line colour wins. */
+.newsprint-graph-custom {
+  --newsprint-graph-node: var(--newsprint-graph-custom-node, var(--newsprint-graph-blue-black));
+  --newsprint-graph-focus: var(--newsprint-graph-custom-focus, var(--text-accent));
+  --newsprint-graph-tag: var(--newsprint-graph-custom-tag, var(--color-green));
+  --newsprint-graph-attachment: var(--newsprint-graph-custom-attachment, var(--color-yellow));
+  --newsprint-graph-unresolved: var(--newsprint-graph-custom-unresolved, var(--newsprint-graph-unresolved-default));
+  --newsprint-graph-line: var(--newsprint-graph-custom-line, var(--newsprint-graph-line-hairline));
+  --newsprint-graph-text: var(--newsprint-graph-custom-text, var(--text-normal));
+  --newsprint-graph-highlight: var(--newsprint-graph-custom-focus, var(--text-accent));
+}
+
+/* --- Graph: backdrop ---------------------------------------- */
+/* The canvas is transparent; the texture sits on the pane behind it. */
+.newsprint-graph-bg-dots .workspace-leaf-content[data-type="graph"] .view-content,
+.newsprint-graph-bg-dots .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background-image: radial-gradient(circle, var(--newsprint-graph-grid) 1.1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+.newsprint-graph-bg-grid .workspace-leaf-content[data-type="graph"] .view-content,
+.newsprint-graph-bg-grid .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background-image:
+    linear-gradient(var(--newsprint-graph-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--newsprint-graph-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
